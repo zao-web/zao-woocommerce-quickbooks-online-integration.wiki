@@ -10,6 +10,10 @@ Welcome to the Zao WooCommerce QuickBooks Online Integration plugin wiki!
 - [Initial Setup](#initial-setup)
 - [QuickBooks Woo Integration Settings](#quickbooks-woo-integration-settings)
     - [Zao WooCommerce Wholesale Settings](#zao-woocommerce-wholesale-settings)
+- [More Details with Syncing](#more-details-with-syncing)
+  - [Products](#products)
+  - [Customers](#customers)
+  - [Invoices](#invoices)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -69,7 +73,67 @@ There are a few settings on this page that may be exposed depending on your site
 If you have the [Zao WooCommerce Wholesale](https://github.com/zao-web/zao-woocommerce-wholesale) plugin installed, you will have some additional settings exposed specific to the wholesale orders, products, and customers.
 
 * **Import Customers as Wholesalers?** - [Wholesaler is a custom role](https://github.com/zao-web/zao-woocommerce-wholesale/wiki#wholesaler-user-role) introduced by the Wholesale plugin. Checking this will make sure any users imported through QuickBooks are given the wholesaler role.
-* **Import Products as Wholesale?** - Determines if a [Wholesale Category](https://github.com/zao-web/zao-woocommerce-wholesale/wiki#wholesale-category) is defined for Items imported through Quickbooks.
+* **Import Products as Wholesale?** - Determines if a [Wholesale Category](https://github.com/zao-web/zao-woocommerce-wholesale/wiki#wholesale-category) is defined for Items imported through QuickBooks.
 * **Limit wholesale customers to QuickBooks customers?** - By default, the wholesaler users are **not** limited to users with connected QuickBooks customers.
 * **Disable invoice creation for non-wholesale orders.** - By default, all orders will generate a corresponding QuickBooks Invoice, and auto-create an associated QuickBooks Customer from the order customer.
 
+## More Details with Syncing
+
+It's important to understand what details will be updated when updating a WordPress item with a QuickBooks Item.
+
+### Products
+
+The QuickBooks product name is derived from the following properties and uses the first property which it finds: `Name`, `FullyQualifiedName`, `Id`.
+
+| WordPress Product | QuickBooks Product |
+|:----------------- |:------------------ |
+| `name` | QuickBooks product name |
+| `slug` | QuickBooks product name |
+| `sku` | QuickBooks item `Sku` property |
+| `description` | QuickBooks item `Description` property |
+| `status` | `'publish'` if the QuickBooks item `Active` property is true, otherwise is set to `'pending'` |
+| `tax_status` | `'taxable'` if the QuickBooks item `Taxable` property is true, otherwise is set to `'none'` |
+| `price`, `regular_price` | QuickBooks item `UnitPrice` property |
+| `manage_stock` | True if the QuickBooks item `TrackQtyOnHand` property has quantity |
+| `stock_quantity` | Set to the QuickBooks item `TrackQtyOnHand` property if quantity > 0 |
+
+Many of the QuickBooks Product properties that do not correspond directly to WooCommerce properties are stored as meta values to the WordPress Product.
+
+### Customers
+
+The QuickBooks customer company name is derived from the following properties and uses the first property which it finds: `CompanyName`, `DisplayName`, `FullyQualifiedName`, `PrintOnCheckName`, `Id`.
+
+| WordPress User | QuickBooks Customer |
+|:----------------- |:------------------ |
+| `user_nicename` | QuickBooks customer company name |
+| `display_name` | QuickBooks customer `DisplayName` property, or fall back to the QuickBooks customer company name |
+| `nickname` | QuickBooks customer `AltContactName` property, or fall back to the QuickBooks customer company name |
+| `first_name`, `billing_first_name` | QuickBooks customer `GivenName` property, or fall back to the QuickBooks customer company name |
+| `company`, `billing_company` | QuickBooks customer company name |
+| `user_url` | Set to the QuickBooks customer `WebAddr` property, if it is set. |
+| `user_email`, `billing_email` | Set to the QuickBooks customer `PrimaryEmailAddr->Address` property, if it is set. |
+| `description` | Set to the QuickBooks customer `Notes` property, if it is set. |
+| `last_name`, `billing_last_name` | Set to the QuickBooks customer `FamilyName` property, if it is set. |
+| `billing_address_1` | Set to the QuickBooks customer `BillAddr->Line1` property, if it is set. |
+| `billing_address_2` | Set to the QuickBooks customer `BillAddr->Line2`, `BillAddr->Line3`, `BillAddr->Line4`, `BillAddr->Line5` properties if they exist. |
+| `billing_city` | Set to the QuickBooks customer `BillAddr->City` property, if it is set. |
+| `billing_state` | Set to the QuickBooks customer `BillAddr->CountrySubDivisionCode` property, if it is set. |
+| `billing_country` | Set to the QuickBooks customer `BillAddr->CountrySubDivisionCode` or `BillAddr->Country` properties, if set. |
+| `billing_postcode` | Set to the QuickBooks customer `BillAddr->PostalCode` property, if it is set. |
+| `billing_phone` | Set to the QuickBooks customer `PrimaryPhone->FreeFormNumber` property, if it is set. |
+
+### Invoices
+
+Currently, WordPress Orders are not updated with data from Quickbooks Invoices. However, the connected QuickBooks invoice is updated with the WordPress data:
+
+| QuickBooks Invoice | WordPress Order |
+|:----------------- |:------------------ |
+| `CustomerRef->value` | The QuickBooks Customer ID attached to the Order customer. If there is not an associated Customer ID, the plugin will attempt to create a QuickBooks customer from the Order customer's data. If this fails, and we cannot get a Customer ID, then a QuickBooks Invoice will not be created. |
+| `DocNumber` | The Order ID |
+| `Line` | An list of the Order Items |
+| `Line->[(item)]->Description` | The Order item name |
+| `Line->[(item)]->Amount` | The Order item total |
+| `Line->[(item)]->SalesItemLineDetail->UnitPrice` | The Order item price |
+| `Line->[(item)]->SalesItemLineDetail->Qty` | The quantity for the Order item |
+| `Line->[(item)]->SalesItemLineDetail->ItemRef->value` | The assocatiated QuickBooks Item Id for this Order item (if found) |
+| `Line->[(item)]->SalesItemLineDetail->ItemRef->name` | The Order item name |
