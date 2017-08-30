@@ -6,11 +6,39 @@ Welcome to the Zao WooCommerce QuickBooks Online Integration plugin wiki!
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
+- [What this plugin does](#what-this-plugin-does)
 - [Initial Setup](#initial-setup)
 - [QuickBooks Woo Integration Settings](#quickbooks-woo-integration-settings)
     - [Zao WooCommerce Wholesale Settings](#zao-woocommerce-wholesale-settings)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+## What this plugin does
+
+Once [setup](#quickbooks-woo-integration-settings), this plugin provides functionality for integrating with your QuickBooks Online company. Some of those features include:
+
+* Search for and import a Product (or service) from QuickBooks.
+
+	[![Search for and import a Product (or service) from QuickBooks.](images/search-import-product.png)](images/search-import-product.png)
+
+* Update your connected product with data from QuickBooks, or disconnect a product.
+
+	[![Update your connected product with data from QuickBooks, or disconnect a product.](images/quickbooks-product-buttons.png)](images/quickbooks-product-buttons.png)
+
+* Search for and import a Customer from QuickBooks.
+
+	[![Search for and import a Customer from QuickBooks.](images/search-import-product.png)](images/search-import-customer.png)
+
+* Update your connected user with data from QuickBooks, or disconnect a customer.
+
+	[![Update your connected user with data from QuickBooks, or disconnect a customer.](images/quickbooks-user-buttons.png)](images/quickbooks-user-buttons.png)
+
+* Generates QuickBooks invoices from orders.
+	
+	[![Generates QuickBooks invoices from orders.](images/quickbooks-invoice-button.png)](images/quickbooks-invoice-button.png)
+
+* Provides [Settings for Zao WooCommerce Wholesale](#zao-woocommerce-wholesale-settings) plugin integration.
+
 
 ## Initial Setup
 
