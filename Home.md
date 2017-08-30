@@ -27,7 +27,7 @@ Once [setup](#quickbooks-woo-integration-settings), this plugin provides functio
 
 * Search for and import a Customer from QuickBooks.
 
-	[![Search for and import a Customer from QuickBooks.](images/search-import-product.png)](images/search-import-customer.png)
+	[![Search for and import a Customer from QuickBooks.](images/search-import-customer.png)](images/search-import-customer.png)
 
 * Update your connected user with data from QuickBooks, or disconnect a customer.
 
