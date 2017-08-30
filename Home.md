@@ -37,7 +37,7 @@ Once [setup](#quickbooks-woo-integration-settings), this plugin provides functio
 	
 	[![Generates QuickBooks invoices from orders.](images/quickbooks-invoice-button.png)](images/quickbooks-invoice-button.png)
 
-* Provides [Settings for Zao WooCommerce Wholesale](#zao-woocommerce-wholesale-settings) plugin integration.
+* Provides [settings for Zao WooCommerce Wholesale](#zao-woocommerce-wholesale-settings) plugin integration.
 
 
 ## Initial Setup
