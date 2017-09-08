@@ -58,9 +58,9 @@ In order to use the QuickBooks Online Integration, the following steps will be r
 
 1. Install this plugin and visit the QuickBooks Online Connect plugin page. It can be found under the Settings menu. There you will find the Redirect URI you will need for the next steps.
 
-1. Using this Redirect URI, you will need to go to the app setting page, and add it to the list. (_hint:_ For the sandbox environment, this list can include http://localhost URIs).
+1. Using this Redirect URI, you will need to go to the app settings page (under the "Keys" tab), and add it to the list. (_hint:_ For the sandbox environment, this list can include http://localhost URIs).
 
-1. Back on the QuickBooks Online Connect plugin page, enter your [App's OAuth Keys](https://developer.intuit.com/docs/0100_quickbooks_online/0100_essentials/000300_your_first_request/0100_get_auth_tokens) also found on your app settings page.
+1. Back on the QuickBooks Online Connect plugin page, enter your [App's OAuth Keys](https://developer.intuit.com/docs/0100_quickbooks_online/0100_essentials/000300_your_first_request/0100_get_auth_tokens) also found on your app settings page (under the "Keys" tab).
 	
 	**Note:** You will use the Development Keys during testing, and leave the plugin's "Sandbox Mode" setting checked. When you are ready for production, you will uncheck that setting, and switch to the Production Keys.
 
