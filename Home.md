@@ -51,6 +51,10 @@ In order to use the QuickBooks Online Integration, the following steps will be r
 1. If you do not have one, you will need to create an [Intuit Developer account](https://developer.intuit.com/docs/0100_quickbooks_online/0100_essentials/000100_create_an_intuit_developer_account).
 
 1. Create a [QuickBooks App](https://developer.intuit.com/docs/0100_quickbooks_online/0100_essentials/000200_create_an_app). If you already have one, you can access them and get your API keys in your Developer dashboard. [More info](https://developer.intuit.com/docs/0100_quickbooks_online/0100_essentials/000800_manage_your_apps).
+	**Note:** If you do not yet have an app set up, you may need to follow these steps:
+
+	1. If asked, do not create your app from the "Sample Apps", instead choose to select the API for a custom app.
+	2. When asked, select the "Accounting" API. The "Payments" API is not needed for this plugin integration.
 
 1. Install this plugin and visit the QuickBooks Online Connect plugin page. It can be found under the Settings menu. There you will find the Redirect URI you will need for the next steps.
 
