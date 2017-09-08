@@ -55,6 +55,7 @@ In order to use the QuickBooks Online Integration, the following steps will be r
 
 	1. If asked, do not create your app from the "Sample Apps", instead choose to select the API for a custom app.
 	2. When asked, select the "Accounting" API. The "Payments" API is not needed for this plugin integration.
+	3. Once complete, you should be redirecte to your app settings page. If you click the the "Keys" tab, you will see in the "Production Keys" section the steps you will need to take in order to have access to the production Keys. For testing, you can continue with the Sandbox keys.
 
 1. Install this plugin and visit the QuickBooks Online Connect plugin page. It can be found under the Settings menu. There you will find the Redirect URI you will need for the next steps.
 
