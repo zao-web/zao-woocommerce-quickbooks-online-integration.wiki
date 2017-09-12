@@ -14,6 +14,7 @@ Welcome to the Zao WooCommerce QuickBooks Online Integration plugin wiki!
   - [Products](#products)
   - [Customers](#customers)
   - [Invoices](#invoices)
+- [Searching for QuickBooks Customers and Products](#searching-for-quickbooks-customers-and-products)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -42,7 +43,6 @@ Once [setup](#quickbooks-woo-integration-settings), this plugin provides functio
 	[![Generates QuickBooks invoices from orders.](images/quickbooks-invoice-button.png)](images/quickbooks-invoice-button.png)
 
 * Provides [settings for Zao WooCommerce Wholesale](#zao-woocommerce-wholesale-settings) plugin integration.
-
 
 ## Initial Setup
 
@@ -142,3 +142,24 @@ Currently, WordPress Orders are not updated with data from Quickbooks Invoices. 
 | `Line->[(item)]->SalesItemLineDetail->Qty` | The quantity for the Order item |
 | `Line->[(item)]->SalesItemLineDetail->ItemRef->value` | The assocatiated QuickBooks Item Id for this Order item (if found) |
 | `Line->[(item)]->SalesItemLineDetail->ItemRef->name` | The Order item name |
+
+## Searching for QuickBooks Customers and Products
+
+In the WordPress Admin, You can find the link to the "QuickBooks Customers" search page under the _Users_ menu, and you can find the "QuickBooks Products" search page link under the _WooCommerce_ menu item.
+
+You can also get to these pages using the tabbed navigation found in the various QuickBooks Integration settings pages.
+
+The search provides multiple parameters for searching.
+
+Customers:
+
+* Company Name
+* Company ID
+
+Products:
+
+* Item Name
+* Item ID
+
+By default, these will perform "fuzzy" searches, trying to find any results which match the given term. If you want more control of the search parameters, you can use the `%` character to indicate a wildcard. For instance, to search for all Customers whose email ends with `zao.is`, you can search for `%zao.is%`.
+
