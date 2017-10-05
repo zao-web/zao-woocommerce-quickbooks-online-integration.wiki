@@ -12,6 +12,8 @@ Welcome to the Zao WooCommerce QuickBooks Online Integration plugin wiki!
     - [Zao WooCommerce Wholesale Settings](#zao-woocommerce-wholesale-settings)
 - [More Details with Syncing](#more-details-with-syncing)
   - [Products](#products)
+    - [Brought with product import](#brought-with-product-import)
+    - [Syncs with creation and update](#syncs-with-creation-and-update)
   - [Customers](#customers)
   - [Invoices](#invoices)
 - [Searching for QuickBooks Customers and Products](#searching-for-quickbooks-customers-and-products)
@@ -90,10 +92,17 @@ It's important to understand what details will be updated when updating a WordPr
 
 The QuickBooks product name is derived from the following properties and uses the first property which it finds: `Name`, `FullyQualifiedName`, `Id`.
 
+#### Brought with product import
+
 | WordPress Product | QuickBooks Product |
 |:----------------- |:------------------ |
 | `name` | QuickBooks product name |
 | `slug` | QuickBooks product name |
+
+#### Syncs with creation and update
+
+| WordPress Product | QuickBooks Product |
+|:----------------- |:------------------ |
 | `sku` | QuickBooks item `Sku` property |
 | `description` | QuickBooks item `Description` property |
 | `status` | `'publish'` if the QuickBooks item `Active` property is true, otherwise is set to `'pending'` |
