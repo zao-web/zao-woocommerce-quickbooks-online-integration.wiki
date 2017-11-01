@@ -142,8 +142,14 @@ Currently, WordPress Orders are not updated with data from Quickbooks Invoices. 
 
 | QuickBooks Invoice | WordPress Order |
 |:----------------- |:------------------ |
-| `CustomerRef->value` | The QuickBooks Customer ID attached to the Order customer. If there is not an associated Customer ID, the plugin will attempt to create a QuickBooks customer from the Order customer's data. If this fails, and we cannot get a Customer ID, then a QuickBooks Invoice will not be created. |
+| `BillEmail Address->value` | The QuickBooks Customer ID attached to the Order customer. If there is not an associated Customer ID, the plugin will attempt to create a QuickBooks customer from the Order customer's data. If this fails, and we cannot get a Customer ID, then a QuickBooks Invoice will not be created. |
+| `BillEmail->Address` | The Order billing email address |
 | `DocNumber` | The Order ID |
+| `BillAddr` | The Order billing address (if it is set) |
+| `ShipAddr` | The Order shipping address (if it is set) |
+| `SalesTermRef` | The QB Customer's `SalesTermRef` (Sales Terms reference id) value (if found with the QB Customer object) |
+| `ShipMethodRef` | The Order Shipping method, or falls back to the QB Customer's `ShipMethodRef` (Shipping Method reference id) value (if found with the QB Customer object) |
+| `CustomerMemo` | If any coupons were used, a summary of the coupons used will be synced via the Customer Memo field |
 | `Line` | An list of the Order Items |
 | `Line->[(item)]->Description` | The Order item name |
 | `Line->[(item)]->Amount` | The Order item total |
