@@ -158,6 +158,8 @@ Currently, WordPress Orders are not updated with data from Quickbooks Invoices. 
 | `Line->[(item)]->SalesItemLineDetail->ItemRef->value` | The assocatiated QuickBooks Item Id for this Order item (if found) |
 | `Line->[(item)]->SalesItemLineDetail->ItemRef->name` | The Order item name |
 
+The Order->Invoice syncing will only occur if the Order's status is not set to "Completed".
+
 ## Searching for QuickBooks Customers and Products
 
 In the WordPress Admin, You can find the link to the "QuickBooks Customers" search page under the _Users_ menu, and you can find the "QuickBooks Products" search page link under the _WooCommerce_ menu item.
